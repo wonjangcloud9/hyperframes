@@ -16,7 +16,6 @@ const SOURCE_HINTS: Readonly<Record<string, string>> = {
     "The video URL answered 404 or 410. Check the `src` of the <video>, or download the file into the project.",
 };
 
-/** For a source that holds text, such as an error page saved as a video. */
 function textPayloadHint(error: Error): string | null {
   if ((error as { code?: unknown }).code !== NOT_MEDIA_PAYLOAD) return null;
   const files = ownerFilesOf(error)
@@ -25,7 +24,6 @@ function textPayloadHint(error: Error): string | null {
   return `Not media: ${files || "a file the composition links"}. It holds text, such as a web page saved by a failed download, or a playlist naming files outside its own folder. Download or export it again, or fix the \`src\`.`;
 }
 
-/** For an audio file whose extension does not match what is in it. */
 function unreadableAudioHint(error: Error): string | null {
   const { code, files } = error as { code?: unknown; files?: unknown };
   if (code !== "ASSET_MEDIA_TYPE_MISMATCH" || !Array.isArray(files)) return null;
