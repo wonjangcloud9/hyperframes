@@ -16,7 +16,6 @@ const SOURCE_HINTS: Readonly<Record<string, string>> = {
     "The video URL answered 404 or 410. Check the `src` of the <video>, or download the file into the project.",
 };
 
-/** For a video FFmpeg rejected at the compile stage; the error's message leaves the file name out. */
 function unreadableVideoHint(error: Error): string | null {
   if ((error as { mediaInputRejected?: unknown }).mediaInputRejected !== true) return null;
   const [owner] = ownerFilesOf(error);
@@ -25,7 +24,6 @@ function unreadableVideoHint(error: Error): string | null {
   return `FFmpeg could not read ${file} as a video. Check it with \`ffprobe "${file}"\`: a file that is empty, still being written, or was cut short fails this way. Render again once it is complete.`;
 }
 
-/** For an audio file whose extension does not match what is in it. */
 function unreadableAudioHint(error: Error): string | null {
   const { code, files } = error as { code?: unknown; files?: unknown };
   if (code !== "ASSET_MEDIA_TYPE_MISMATCH" || !Array.isArray(files)) return null;
